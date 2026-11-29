@@ -22,8 +22,8 @@ export function EnquiryForm({ property, dark = false }: { property?: string; dar
   };
 
   const field = dark
-    ? "w-full border-b border-paper/25 bg-transparent py-3 text-paper placeholder:text-paper/40 outline-none focus:border-paper transition"
-    : "w-full border-b border-line bg-transparent py-3 placeholder:text-muted/70 outline-none focus:border-ink transition";
+    ? "w-full border-b border-cream/25 bg-transparent py-3 text-[16px] text-cream placeholder:text-cream/40 outline-none focus:border-cream transition"
+    : "w-full border-b border-line bg-transparent py-3 text-[16px] placeholder:text-muted/70 outline-none focus:border-ink transition";
 
   const options = property
     ? ["Site visit", "Price & negotiation", "Loan help", "Something else"]
@@ -44,7 +44,7 @@ export function EnquiryForm({ property, dark = false }: { property?: string; dar
         />
       </div>
       <div>
-        <p className={`mb-3 text-[0.85rem] ${dark ? "text-paper/60" : "text-muted"}`}>I want to</p>
+        <p className={`mb-3 text-[0.85rem] ${dark ? "text-cream/60" : "text-muted"}`}>I want to</p>
         <div className="flex flex-wrap gap-2">
           {options.map((o) => (
             <button
@@ -54,10 +54,10 @@ export function EnquiryForm({ property, dark = false }: { property?: string; dar
               className={`rounded-full border px-4 py-2 text-[0.85rem] transition ${
                 need === o
                   ? dark
-                    ? "border-paper bg-paper text-ink"
+                    ? "border-cream bg-cream text-coal"
                     : "border-ink bg-ink text-paper"
                   : dark
-                    ? "border-paper/25 text-paper/80 hover:border-paper/60"
+                    ? "border-cream/25 text-cream/80 hover:border-cream/60"
                     : "border-line text-ink/80 hover:border-ink/50"
               }`}
             >
@@ -76,7 +76,7 @@ export function EnquiryForm({ property, dark = false }: { property?: string; dar
       <button
         type="submit"
         className={`flex w-full items-center justify-center gap-3 rounded-full px-6 py-4 text-[0.95rem] font-semibold transition sm:w-auto ${
-          dark ? "bg-paper text-ink hover:bg-white" : "bg-maroon text-paper hover:bg-maroon-deep"
+          dark ? "bg-cream text-coal hover:bg-white" : "bg-btn text-cream hover:bg-btn-hover"
         }`}
       >
         Send on WhatsApp
@@ -84,7 +84,7 @@ export function EnquiryForm({ property, dark = false }: { property?: string; dar
           <path d="M3 8h10M9 4l4 4-4 4" />
         </svg>
       </button>
-      <p className={`text-[0.78rem] ${dark ? "text-paper/45" : "text-muted"}`}>
+      <p className={`text-[0.78rem] ${dark ? "text-cream/45" : "text-muted"}`}>
         This opens WhatsApp with your details filled in. Just press send.
       </p>
     </form>

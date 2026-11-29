@@ -62,8 +62,8 @@ export function Calculator() {
   const payback = price / (rent * 12);
 
   return (
-    <div className="grid overflow-hidden rounded-[28px] border border-line bg-paper lg:grid-cols-2">
-      <div className="p-7 sm:p-10">
+    <div className="grid overflow-hidden rounded-[22px] border border-line bg-paper-2/40 sm:rounded-[28px] lg:grid-cols-2">
+      <div className="p-6 sm:p-10">
         <div className="inline-flex rounded-full bg-paper-2 p-1">
           {(
             [
@@ -83,7 +83,7 @@ export function Calculator() {
           ))}
         </div>
 
-        <div className="mt-10 space-y-9">
+        <div className="mt-8 space-y-8 sm:mt-10 sm:space-y-9">
           <Slider label="Property price" value={price} display={short(price)} min={1000000} max={30000000} step={100000} onChange={setPrice} />
           {mode === "emi" ? (
             <>
@@ -97,42 +97,42 @@ export function Calculator() {
         </div>
       </div>
 
-      <div className="relative flex flex-col justify-between bg-maroon-deep p-7 text-paper sm:p-10">
+      <div className="relative flex flex-col justify-between bg-maroon-deep p-6 text-cream sm:p-10">
         {mode === "emi" ? (
           <>
             <div>
-              <p className="eyebrow text-paper/60">Your monthly EMI</p>
+              <p className="eyebrow text-cream/60">Your monthly EMI</p>
               <p className="font-display num mt-4 text-[clamp(3rem,6vw,4.8rem)] leading-none">{inr(emi)}</p>
             </div>
-            <dl className="mt-12 grid grid-cols-2 gap-y-6 border-t border-paper/15 pt-6 text-[0.9rem]">
-              <dt className="text-paper/60">Loan amount</dt>
+            <dl className="mt-12 grid grid-cols-2 gap-y-6 border-t border-cream/15 pt-6 text-[0.9rem]">
+              <dt className="text-cream/60">Loan amount</dt>
               <dd className="num text-right">{inr(loan)}</dd>
-              <dt className="text-paper/60">Paid upfront</dt>
+              <dt className="text-cream/60">Paid upfront</dt>
               <dd className="num text-right">{inr(price - loan)}</dd>
-              <dt className="text-paper/60">Total interest</dt>
+              <dt className="text-cream/60">Total interest</dt>
               <dd className="num text-right">{inr(totalInterest)}</dd>
             </dl>
           </>
         ) : (
           <>
             <div>
-              <p className="eyebrow text-paper/60">Gross rental return</p>
+              <p className="eyebrow text-cream/60">Gross rental return</p>
               <p className="font-display num mt-4 text-[clamp(3rem,6vw,4.8rem)] leading-none">
                 {grossYield.toFixed(2)}%
               </p>
-              <p className="mt-4 max-w-sm text-[0.92rem] text-paper/70">
+              <p className="mt-4 max-w-sm text-[0.92rem] text-cream/70">
                 Most pre-leased shops and offices in Vadodara return 5 to 8% a year before tax.
               </p>
             </div>
-            <dl className="mt-12 grid grid-cols-2 gap-y-6 border-t border-paper/15 pt-6 text-[0.9rem]">
-              <dt className="text-paper/60">Rent per year</dt>
+            <dl className="mt-12 grid grid-cols-2 gap-y-6 border-t border-cream/15 pt-6 text-[0.9rem]">
+              <dt className="text-cream/60">Rent per year</dt>
               <dd className="num text-right">{inr(rent * 12)}</dd>
-              <dt className="text-paper/60">Price recovered in</dt>
+              <dt className="text-cream/60">Price recovered in</dt>
               <dd className="num text-right">{payback.toFixed(1)} years</dd>
             </dl>
           </>
         )}
-        <p className="mt-8 text-[0.75rem] text-paper/45">
+        <p className="mt-8 text-[0.75rem] text-cream/45">
           Estimates only. Your bank will confirm the final rate and eligibility.
         </p>
       </div>

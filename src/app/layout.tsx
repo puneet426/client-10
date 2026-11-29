@@ -69,8 +69,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17130e",
+  themeColor: "#0e0c0a",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
+
+// Runs before first paint: dark is the default, light only if the visitor chose it.
+// Also marks that JS is running so scroll-reveal content is never hidden without it.
+const THEME_SCRIPT = `try{var d=document.documentElement;d.classList.add("js");if(localStorage.getItem("theme")==="light"){d.classList.add("light");document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#f4efe6")}}catch(e){}`;
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -93,8 +100,11 @@ const JSON_LD = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${hanken.variable}`}>
-      <body className="min-h-screen">
+    <html lang="en" className={`${bodoni.variable} ${hanken.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-paper text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <Navbar />
         <main>{children}</main>

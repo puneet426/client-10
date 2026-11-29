@@ -1,27 +1,65 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #f4efe6;
-  --color-paper-2: #ebe4d7;
-  --color-ink: #17130e;
-  --color-ink-2: #2a241d;
-  --color-muted: #6e655a;
-  --color-line: #d9cfbf;
-  --color-maroon: #6b1b24;
-  --color-maroon-deep: #45101a;
-  --color-brass: #b4925a;
+  /* theme-aware tokens: values come from :root (dark, default) or html.light */
+  --color-paper: var(--c-bg);
+  --color-paper-2: var(--c-surface);
+  --color-ink: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-maroon: var(--c-accent);
+  --color-btn: var(--c-btn);
+  --color-btn-hover: var(--c-btn-hover);
+  --color-maroon-deep: var(--c-wine);
+  --color-night: var(--c-night);
+
+  /* fixed tokens: same in both themes */
+  --color-cream: #f4efe6;
+  --color-coal: #15110d;
+  --color-brass: #c9a46a;
   --color-wa: #25d366;
 
   --font-display: var(--font-bodoni), "Didot", Georgia, serif;
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* dark is the default theme */
 :root {
+  --c-bg: #0e0c0a;
+  --c-surface: #1a1714;
+  --c-fg: #efe8dc;
+  --c-muted: #a1978a;
+  --c-line: #2f2a24;
+  --c-accent: #d4ad74;
+  --c-btn: #8c2a37;
+  --c-btn-hover: #a5333f;
+  --c-wine: #2c0e14;
+  --c-night: #161310;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+html.light {
+  --c-bg: #f4efe6;
+  --c-surface: #ebe4d7;
+  --c-fg: #17130e;
+  --c-muted: #6e655a;
+  --c-line: #d9cfbf;
+  --c-accent: #6b1b24;
+  --c-btn: #6b1b24;
+  --c-btn-hover: #45101a;
+  --c-wine: #45101a;
+  --c-night: #17130e;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
 }
 
 html,
@@ -35,7 +73,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* faint paper grain so large flat areas don't look digital */
+/* faint grain on large screens so flat areas don't look digital */
+@media (min-width: 1024px) {
 body::before {
   content: "";
   position: fixed;
@@ -44,11 +83,13 @@ body::before {
   pointer-events: none;
   opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
 }
 
 ::selection {
-  background: var(--color-maroon);
-  color: var(--color-paper);
+  background: var(--color-btn);
+  color: var(--color-cream);
 }
 
 .font-display {
@@ -71,7 +112,7 @@ body::before {
 }
 
 /* scroll reveal */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -79,7 +120,7 @@ body::before {
     transform 1.1s var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
-.reveal.in {
+.js .reveal.in {
   opacity: 1;
   transform: none;
 }
@@ -111,6 +152,7 @@ body::before {
 }
 .marquee {
   animation: marquee 38s linear infinite;
+  will-change: transform;
 }
 
 @keyframes wa-ring {
@@ -179,7 +221,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
+  .js .reveal,
   .hero-in {
     opacity: 1;
     transform: none;

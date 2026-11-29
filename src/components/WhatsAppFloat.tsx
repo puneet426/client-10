@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { whatsappLink } from "@/data/site";
 
 export function WhatsAppGlyph({ className = "" }: { className?: string }) {
@@ -9,13 +12,14 @@ export function WhatsAppGlyph({ className = "" }: { className?: string }) {
 }
 
 export function WhatsAppFloat() {
+  const onProperty = usePathname().startsWith("/properties/");
   return (
     <a
       href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Ajanta Realty on WhatsApp"
-      className="group fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7"
+      className={`group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-50 sm:bottom-7 sm:right-7 ${onProperty ? "max-lg:hidden" : ""}`}
     >
       <span className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full bg-ink px-3.5 py-1.5 text-[0.78rem] font-medium text-paper opacity-0 shadow-lg transition duration-300 group-hover:translate-x-0 group-hover:opacity-100">
         Chat on WhatsApp
