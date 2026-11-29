@@ -477,7 +477,6 @@ export const LISTINGS: Listing[] = [
     summary:
       "An 800 sq ft furnished office in a main-road building on OP Road. The owner will sell it or rent it out, whichever suits you.",
     points: ["Open for sale or rent", "Main road frontage", "Furnished"],
-    image: img("office-cabin"),
   },
   {
     slug: "pre-leased-showroom-race-course",
