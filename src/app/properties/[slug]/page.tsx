@@ -6,7 +6,7 @@ import { ACTIVE, LISTINGS, getListing } from "@/data/listings";
 import { PropertyCard, PropertyVisual } from "@/components/PropertyCard";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppGlyph } from "@/components/WhatsAppFloat";
-import { SITE, whatsappLink } from "@/data/site";
+import { SITE, SITE_URL, whatsappLink } from "@/data/site";
 
 export function generateStaticParams() {
   return LISTINGS.filter((l) => !l.sold).map((l) => ({ slug: l.slug }));
@@ -15,10 +15,33 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const l = getListing((await params).slug);
   if (!l) return {};
+  const deal = l.deal === "Sale" ? "for sale" : l.deal === "Rent" ? "for rent" : "pre-leased";
+  const price = l.priceValue === null ? "Price on request" : `${l.price}${l.priceNote ? ` ${l.priceNote}` : ""}`;
+  const hasDeal = /for (sale|rent)|tenant|pre-leased/i.test(l.title);
+  const where = l.title.toLowerCase().includes(l.locality.toLowerCase().split("-")[0]) ? "Vadodara" : `${l.locality}, Vadodara`;
+  const title = `${l.title}${hasDeal ? "" : ` ${deal}`}, ${where}`;
+  const description = `${price}. ${l.specs
+    .slice(0, 2)
+    .map((s) => `${s.label}: ${s.value}`)
+    .join(", ")}. ${l.summary}`;
+  const url = `/properties/${l.slug}`;
   return {
-    title: `${l.title}, ${l.address}`,
-    description: `${l.summary} ${l.price}${l.priceNote ? ` (${l.priceNote})` : ""}. Call Ajanta Realty on ${SITE.phoneDisplay}.`,
-    openGraph: l.image ? { images: [l.image] } : undefined,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: "Ajanta Realty",
+      url,
+      title: `${l.title} | ${price}`,
+      description: `${l.address}, Vadodara. ${l.summary}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${l.title} | ${price}`,
+      description: `${l.address}, Vadodara. ${l.summary}`,
+    },
   };
 }
 
@@ -33,8 +56,48 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
     .slice(0, 3);
   const extra = (l.gallery ?? []).filter((g) => g !== l.image);
 
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      name: l.title,
+      description: l.summary,
+      url: `${SITE_URL}/properties/${l.slug}`,
+      image: l.image || l.poster ? [`${SITE_URL}${l.image ?? l.poster}`] : undefined,
+      about: {
+        "@type": l.type === "Home" ? "Residence" : "Place",
+        name: l.title,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: l.address,
+          addressLocality: "Vadodara",
+          addressRegion: "Gujarat",
+          addressCountry: "IN",
+        },
+      },
+      offers: {
+        "@type": "Offer",
+        businessFunction: l.deal === "Rent" ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
+        priceCurrency: "INR",
+        ...(l.priceValue ? { price: l.priceValue } : {}),
+        availability: "https://schema.org/InStock",
+        seller: { "@id": `${SITE_URL}/#agent` },
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Properties", item: `${SITE_URL}/properties` },
+        { "@type": "ListItem", position: 3, name: l.title, item: `${SITE_URL}/properties/${l.slug}` },
+      ],
+    },
+  ];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 lg:px-12">
         <nav className="flex items-center gap-2 text-[0.85rem] text-muted">
           <Link href="/" className="draw">Home</Link>

@@ -4,9 +4,23 @@ import { ListingBrowser } from "@/components/ListingBrowser";
 import { SITE, whatsappLink } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Properties for sale and rent",
+  title: "Properties for Sale & Rent in Vadodara",
   description:
-    "Flats, bungalows, offices, showrooms, plots and pre-leased property for sale and rent in Vadodara.",
+    "Browse flats, bungalows, offices, showrooms, plots and pre-leased property for sale and rent in Alkapuri, Akota, Vasna-Bhayli, Race Course, Gotri and Harni.",
+  alternates: { canonical: "/properties" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Ajanta Realty",
+    url: "/properties",
+    title: "Properties for sale and rent in Vadodara | Ajanta Realty",
+    description: "Flats, bungalows, offices, showrooms, plots and pre-leased property across Vadodara.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Properties for sale and rent in Vadodara | Ajanta Realty",
+    description: "Flats, bungalows, offices, showrooms, plots and pre-leased property across Vadodara.",
+  },
 };
 
 export default function PropertiesPage() {

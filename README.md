@@ -11,7 +11,21 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For production use `npm run build` and `npm start`, or deploy the folder to Vercel as is.
+Open http://localhost:3000.
+
+## Deploy on Vercel
+
+1. Import this GitHub repo in Vercel. It detects Next.js on its own, so keep the default settings.
+2. Deploy. The sitemap, canonical links and share previews pick up the Vercel production domain automatically.
+3. When a custom domain is connected, add an environment variable `NEXT_PUBLIC_SITE_URL` (for example `https://ajantarealty.in`) and redeploy, so search engines and share previews use that domain.
+4. Submit `https://<your-domain>/sitemap.xml` in Google Search Console.
+
+## SEO and link previews
+
+- Each page has its own title, description and canonical URL. Property pages also carry schema.org `RealEstateListing` and breadcrumb data.
+- Shared links show a 1200×630 preview card on WhatsApp, Facebook, LinkedIn and X. The homepage uses the hero image. Each property gets its own card with its photo, price and area, generated at build time from `src/data/listings.ts`.
+- Favicon, Apple touch icon and web manifest use the house mark from the logo (`src/app/icon.svg`).
+- `sitemap.xml` and `robots.txt` are generated from the listings.
 
 ## Where things live
 
