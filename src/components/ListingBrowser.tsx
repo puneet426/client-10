@@ -54,7 +54,7 @@ export function ListingBrowser() {
 
   return (
     <>
-      <div className="sticky top-[76px] z-20 -mx-5 border-y border-line bg-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+      <div className="sticky top-[68px] z-20 -mx-5 border-y border-line bg-paper px-5 py-3 sm:top-[76px] sm:-mx-8 sm:py-4 sm:px-8 lg:-mx-12 lg:px-12">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="no-scrollbar flex gap-2 overflow-x-auto">
             {DEALS.map((d) => (
@@ -69,11 +69,11 @@ export function ListingBrowser() {
               </Pill>
             ))}
           </div>
-          <div className="flex gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
             <select
               value={loc}
               onChange={(e) => set("locality", e.target.value)}
-              className="rounded-full border border-line bg-paper px-4 py-2 text-[0.86rem] font-medium outline-none"
+              className="min-w-0 rounded-full border border-line bg-paper px-4 py-2 text-base font-medium outline-none sm:text-[0.86rem]"
               aria-label="Locality"
             >
               {LOCS.map((l) => (
@@ -85,7 +85,7 @@ export function ListingBrowser() {
             <select
               value={sort}
               onChange={(e) => set("sort", e.target.value)}
-              className="rounded-full border border-line bg-paper px-4 py-2 text-[0.86rem] font-medium outline-none"
+              className="min-w-0 rounded-full border border-line bg-paper px-4 py-2 text-base font-medium outline-none sm:text-[0.86rem]"
               aria-label="Sort"
             >
               {SORTS.map((s) => (
@@ -98,13 +98,13 @@ export function ListingBrowser() {
         </div>
       </div>
 
-      <p className="num mt-8 text-[0.92rem] text-muted">
+      <p className="num mt-6 text-[0.92rem] text-muted sm:mt-8">
         {list.length} {list.length === 1 ? "property" : "properties"}
         {loc !== "All" && <> in {loc}</>}
       </p>
 
       {list.length ? (
-        <div className="mt-8 grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-x-7 gap-y-12 sm:mt-8 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
           {list.map((l, i) => (
             <PropertyCard key={l.slug} listing={l} priority={i < 3} />
           ))}

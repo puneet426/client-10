@@ -14,15 +14,15 @@ export function LogoMark({ className = "" }: { className?: string }) {
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span className="flex items-center gap-3">
-      <LogoMark className={`h-8 w-9 ${light ? "text-paper" : "text-maroon"}`} />
+    <span className="flex items-center gap-2.5 sm:gap-3">
+      <LogoMark className={`h-7 w-8 sm:h-8 sm:w-9 ${light ? "text-cream" : "text-maroon"}`} />
       <span className="leading-none">
-        <span className="font-display block text-[1.32rem] font-medium tracking-[0.04em]">
+        <span className="font-display block text-[1.12rem] font-medium tracking-[0.04em] sm:text-[1.32rem]">
           AJANTA REALTY
         </span>
         <span
           className={`mt-1 block text-[0.56rem] font-semibold tracking-[0.34em] ${
-            light ? "text-paper/70" : "text-muted"
+            light ? "text-cream/70" : "text-muted"
           }`}
         >
           BUY · SELL · RENT · INVEST

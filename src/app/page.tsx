@@ -52,13 +52,13 @@ export default function Home() {
       <Hero />
 
       {/* locality ticker */}
-      <div className="overflow-hidden border-b border-line bg-paper py-5">
+      <div className="overflow-hidden border-b border-line bg-paper py-4 sm:py-5">
         <div className="marquee flex w-max gap-12 whitespace-nowrap">
           {[0, 1].map((k) => (
             <div key={k} className="flex gap-12" aria-hidden={k === 1}>
               {["Alkapuri", "Akota", "Vasna-Bhayli", "Race Course", "Gotri", "Harni", "OP Road", "Padra Road", "Jetalpur Road", "Ellora Park"].map(
                 (a) => (
-                  <span key={a} className="font-display flex items-center gap-12 text-[1.6rem] italic text-ink/70">
+                  <span key={a} className="font-display flex items-center gap-12 text-[1.3rem] italic text-ink/70 sm:text-[1.6rem]">
                     {a}
                     <span className="h-1.5 w-1.5 rounded-full bg-maroon" />
                   </span>
@@ -70,7 +70,7 @@ export default function Home() {
       </div>
 
       {/* featured */}
-      <section className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <section className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
         <SectionHead
           eyebrow="On the market now"
           title={
@@ -85,7 +85,7 @@ export default function Home() {
           </p>
         </SectionHead>
 
-        <div className="mt-16 grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-7 gap-y-12 sm:mt-16 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
           {featured.slice(0, 9).map((l, i) => (
             <Reveal key={l.slug} delay={(i % 3) * 110}>
               <PropertyCard listing={l} />
@@ -107,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* categories */}
-      <section className="bg-ink py-24 text-paper lg:py-32">
+      <section className="border-y border-line bg-night py-16 text-cream sm:py-24 lg:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <Reveal>
             <p className="eyebrow text-brass">Browse by type</p>
@@ -115,21 +115,21 @@ export default function Home() {
               A family home or a showroom on Race Course, we handle both.
             </h2>
           </Reveal>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 lg:grid-cols-4">
             {CATEGORIES.map((c, i) => {
               const n = ACTIVE.filter((l) => l.type === c.type).length;
               return (
                 <Reveal key={c.type} delay={i * 100}>
                   <Link
                     href={`/properties?type=${encodeURIComponent(c.type)}`}
-                    className="zoom group relative block aspect-[3/4] overflow-hidden rounded-[20px]"
+                    className="zoom group relative block aspect-[3/4] overflow-hidden rounded-[16px] sm:rounded-[20px]"
                   >
                     <Image src={c.img} alt={c.label} fill sizes="(min-width:1024px) 24vw, 45vw" className="object-cover" />
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,19,14,.15),rgba(23,19,14,.92)_78%)]" />
-                    <div className="absolute inset-x-0 bottom-0 p-6">
-                      <p className="num text-[0.8rem] text-paper/60">{String(n).padStart(2, "0")} listings</p>
-                      <h3 className="font-display mt-1 text-[1.9rem] leading-tight">{c.label}</h3>
-                      <p className="mt-2 text-[0.88rem] text-paper/70">{c.note}</p>
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+                      <p className="num text-[0.8rem] text-cream/60">{String(n).padStart(2, "0")} listings</p>
+                      <h3 className="font-display mt-1 text-[1.35rem] leading-tight sm:text-[1.9rem]">{c.label}</h3>
+                      <p className="mt-2 hidden text-[0.88rem] text-cream/70 sm:block">{c.note}</p>
                     </div>
                   </Link>
                 </Reveal>
@@ -140,9 +140,9 @@ export default function Home() {
       </section>
 
       {/* about */}
-      <section id="about" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <section id="about" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
         <div className="grid gap-14 lg:grid-cols-12">
-          <div className="relative lg:col-span-6">
+          <div className="relative mb-6 lg:col-span-6 lg:mb-0">
             <Reveal className="relative aspect-[4/5] w-[78%] overflow-hidden rounded-[22px]">
               <Image src="/images/properties/interior-living-green.jpg" alt="Duplex living room with staircase" fill sizes="45vw" className="object-cover" />
             </Reveal>
@@ -196,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* localities */}
-      <section id="localities" className="scroll-mt-24 border-t border-line bg-paper-2/60 py-24 lg:py-32">
+      <section id="localities" className="scroll-mt-24 border-t border-line bg-paper-2/60 py-16 sm:py-24 lg:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <SectionHead eyebrow="Where we work" title="Six parts of the city we know street by street">
             <p className="text-[1.02rem] leading-relaxed text-muted">
@@ -205,12 +205,12 @@ export default function Home() {
             </p>
           </SectionHead>
 
-          <div className="mt-14 border-t border-ink/80">
+          <div className="mt-10 border-t border-ink/60 sm:mt-14">
             {LOCALITIES.map((loc, i) => (
               <Reveal key={loc.name} delay={i * 60}>
                 <Link
                   href={`/properties?locality=${encodeURIComponent(loc.name)}`}
-                  className="group grid items-baseline gap-2 border-b border-line py-7 transition-colors hover:bg-paper sm:grid-cols-12 sm:px-4"
+                  className="group grid items-baseline gap-2 border-b border-line py-6 sm:py-7 transition-colors hover:bg-paper sm:grid-cols-12 sm:px-4"
                 >
                   <span className="num text-[0.85rem] text-muted sm:col-span-1">0{i + 1}</span>
                   <span className="font-display text-[2.2rem] leading-none transition group-hover:translate-x-2 group-hover:text-maroon sm:col-span-4 sm:text-[2.8rem]">
@@ -218,7 +218,7 @@ export default function Home() {
                   </span>
                   <span className="text-[0.98rem] text-muted sm:col-span-5">{loc.blurb}</span>
                   <span className="num flex items-center gap-2 text-[0.9rem] font-semibold sm:col-span-2 sm:justify-end">
-                    {countIn(loc.name)} listings
+                    {countIn(loc.name)} {countIn(loc.name) === 1 ? "listing" : "listings"}
                     <svg viewBox="0 0 16 16" className="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.6">
                       <path d="M3 8h10M9 4l4 4-4 4" />
                     </svg>
@@ -231,7 +231,7 @@ export default function Home() {
       </section>
 
       {/* invest */}
-      <section id="invest" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <section id="invest" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
         <SectionHead
           eyebrow="Plan the numbers"
           title={
@@ -245,13 +245,13 @@ export default function Home() {
             you back each year.
           </p>
         </SectionHead>
-        <Reveal className="mt-14">
+        <Reveal className="mt-10 sm:mt-14">
           <Calculator />
         </Reveal>
       </section>
 
       {/* instagram */}
-      <section className="overflow-hidden border-t border-line py-24">
+      <section className="overflow-hidden border-t border-line py-16 sm:py-24">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-12">
           <Reveal>
             <p className="eyebrow text-maroon">New listings go up here first</p>
@@ -265,7 +265,7 @@ export default function Home() {
             </a>
           </Reveal>
         </div>
-        <div className="no-scrollbar mt-12 flex snap-x gap-4 overflow-x-auto px-5 sm:px-8 lg:px-12">
+        <div className="no-scrollbar mt-8 flex snap-x gap-3 sm:mt-12 sm:gap-4 overflow-x-auto px-5 sm:px-8 lg:px-12">
           {IG.map((p) => (
             <a
               key={p}
@@ -281,21 +281,21 @@ export default function Home() {
       </section>
 
       {/* contact */}
-      <section id="contact" className="scroll-mt-20 bg-maroon-deep text-paper">
-        <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-32">
+      <section id="contact" className="scroll-mt-20 bg-maroon-deep text-cream">
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-14 lg:px-12 lg:py-32">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow text-brass">Book a site visit</p>
             <h2 className="font-display mt-4 text-[clamp(2.4rem,4.8vw,4.4rem)] leading-[1]">
               Tell us what you&apos;re looking for.
             </h2>
-            <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-paper/70">
+            <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-cream/70">
               Send the form and it lands straight in our WhatsApp. Prefer to talk? Call {SITE.contactPerson} directly.
             </p>
             <div className="mt-10 space-y-5">
               <a href={SITE.phoneHref} className="font-display num block text-[2.2rem] leading-none hover:text-brass">
                 {SITE.phoneDisplay}
               </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="draw inline-block text-paper/80">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="draw inline-block text-cream/80">
                 Or message us on WhatsApp ↗
               </a>
             </div>

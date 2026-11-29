@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="mt-5 max-w-md text-muted">
         The page or property you were looking for isn&apos;t here any more. It may have been sold or rented.
       </p>
-      <Link href="/properties" className="mt-8 rounded-full bg-maroon px-7 py-3.5 font-semibold text-paper hover:bg-maroon-deep">
+      <Link href="/properties" className="mt-8 rounded-full bg-btn px-7 py-3.5 font-semibold text-cream hover:bg-btn-hover">
         See what&apos;s available
       </Link>
     </div>
